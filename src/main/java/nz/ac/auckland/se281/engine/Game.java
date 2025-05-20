@@ -4,16 +4,25 @@ import nz.ac.auckland.se281.Main.Difficulty;
 import nz.ac.auckland.se281.cli.MessageCli;
 
 public class Game {
+  private int numRounds;
   public static String AI_NAME = "HAL-9000";
 
   public Game() {}
 
   public void newGame(Difficulty difficulty, int numRounds, String[] options) {
+    this.numRounds = numRounds;
+
+    // Prints welcome message
     String namePlayer = options[0];
     MessageCli.WELCOME_PLAYER.printMessage(namePlayer);
   }
 
-  public void play() {}
+  public void play() {
+    // Prints the starting round
+    int currentRound = 0;
+    currentRound++;
+    MessageCli.START_ROUND.printMessage(currentRound, numRounds);
+  }
 
   public void showStats() {}
 }
