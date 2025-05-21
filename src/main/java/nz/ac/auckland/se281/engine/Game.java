@@ -77,7 +77,7 @@ public class Game {
     if (colourChoose.equals(aiColourGuess)) {
       aiPoints++;
     }
-    if (aiColourChoose.equals(aiColourGuess)) {
+    if (aiColourChoose.equals(colourGuess)) {
       playerPoints++;
     }
 
