@@ -14,6 +14,7 @@ public class Game {
   private Ai ai;
   private Difficulty difficulty;
   private ArrayList<Colour> coloursChosen = new ArrayList<>();
+  private AiStrategy currentStrategy = new RandomStrategy();
 
   public void newGame(Difficulty difficulty, int numRounds, String[] options) {
     this.numRounds = numRounds;
@@ -58,6 +59,11 @@ public class Game {
         MessageCli.INVALID_HUMAN_INPUT.printMessage();
         MessageCli.ASK_HUMAN_INPUT.printMessage();
       }
+    }
+
+    if (currentRound > 2 && difficulty.equals(Difficulty.MEDIUM)) {
+      currentStrategy = new AvoidLastStrategy();
+      ai.setStrategy(currentStrategy);
     }
 
     // Ai chooses and guesses a colour
