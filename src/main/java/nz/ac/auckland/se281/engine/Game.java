@@ -2,6 +2,8 @@ package nz.ac.auckland.se281.engine;
 
 import nz.ac.auckland.se281.Main.Difficulty;
 import nz.ac.auckland.se281.cli.MessageCli;
+import nz.ac.auckland.se281.cli.Utils;
+import nz.ac.auckland.se281.model.Colour;
 
 public class Game {
   public static String AI_NAME = "HAL-9000";
@@ -23,7 +25,22 @@ public class Game {
     currentRound++;
     MessageCli.START_ROUND.printMessage(currentRound, numRounds);
 
+    Colour colourChoose = null;
+    Colour colourGuess = null;
+
     MessageCli.ASK_HUMAN_INPUT.printMessage();
+
+    // Loops until player has inputted valid colours
+    while (colourChoose == null || colourGuess == null) {
+      String playerInput = Utils.scanner.nextLine();
+
+      // Split the input into two colours one for playing and the other for guessing
+      String[] coloursChosen;
+      coloursChosen = playerInput.split(" ");
+
+      colourChoose = Colour.fromInput(coloursChosen[0]);
+      colourGuess = Colour.fromInput(coloursChosen[1]);
+    }
   }
 
   public void showStats() {}
