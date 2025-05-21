@@ -1,5 +1,6 @@
 package nz.ac.auckland.se281.engine;
 
+import java.util.ArrayList;
 import nz.ac.auckland.se281.Main.Difficulty;
 import nz.ac.auckland.se281.cli.MessageCli;
 import nz.ac.auckland.se281.cli.Utils;
@@ -12,6 +13,7 @@ public class Game {
   private String namePlayer;
   private Ai ai;
   private Difficulty difficulty;
+  private ArrayList<Colour> coloursChosen = new ArrayList<>();
 
   public void newGame(Difficulty difficulty, int numRounds, String[] options) {
     this.numRounds = numRounds;
@@ -60,7 +62,10 @@ public class Game {
 
     // Ai chooses and guesses a colour
     Colour aiColourChoose = ai.aiColourChoose();
-    Colour aiColourGuess = ai.aiColourGuess();
+    Colour aiColourGuess = ai.aiColourGuess(coloursChosen);
+
+    // Add the colours chosen by player to an ArrayList
+    coloursChosen.add(colourChoose);
 
     MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, colourChoose, colourGuess);
     MessageCli.PRINT_INFO_MOVE.printMessage(AI_NAME, aiColourChoose, aiColourGuess);
