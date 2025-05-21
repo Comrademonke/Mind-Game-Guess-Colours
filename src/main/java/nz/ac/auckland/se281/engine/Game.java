@@ -71,6 +71,14 @@ public class Game {
     if (currentRound % 3 == 0) {
       Colour powerColour = Colour.getRandomColourForPowerColour();
       MessageCli.PRINT_POWER_COLOUR.printMessage(powerColour);
+
+      // adds 2 points if the power colour is guessed correctly
+      if (powerColour.equals(aiColourGuess)) {
+        aiPoints += 2;
+      }
+      if (powerColour.equals(colourGuess)) {
+        playerPoints += 2;
+      }
     }
 
     // ai gets points if its guess matches the player's colour choice
