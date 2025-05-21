@@ -17,6 +17,8 @@ public class Game {
   private AiStrategy currentStrategy = new RandomStrategy();
   private boolean aiWinLastRound = false;
   private boolean gameStarted = false;
+  private int playerGameTotalPoints = 0;
+  private int aiGameTotalPoints = 0;
 
   public void newGame(Difficulty difficulty, int numRounds, String[] options) {
     this.numRounds = numRounds;
@@ -130,6 +132,9 @@ public class Game {
       playerPoints++;
     }
 
+    playerGameTotalPoints = +playerPoints;
+    aiGameTotalPoints = +aiPoints;
+
     MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, playerPoints);
     MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, aiPoints);
   }
@@ -137,6 +142,9 @@ public class Game {
   public void showStats() {
     if (!gameStarted) {
       MessageCli.GAME_NOT_STARTED.printMessage();
+    } else {
+      MessageCli.PRINT_PLAYER_POINTS.printMessage(namePlayer, playerGameTotalPoints);
+      MessageCli.PRINT_PLAYER_POINTS.printMessage(AI_NAME, aiGameTotalPoints);
     }
   }
 }
