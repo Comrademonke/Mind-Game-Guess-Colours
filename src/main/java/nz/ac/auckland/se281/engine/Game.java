@@ -67,6 +67,15 @@ public class Game {
       ai.setStrategy(currentStrategy);
     }
 
+    // Ai switches strategy from round 3 onwards
+    if (currentRound == 3 && difficulty.equals(Difficulty.HARD)) {
+      currentStrategy = new LeastUsedStrategy();
+      ai.setStrategy(currentStrategy);
+      // Ai should dynamically switch between least used and avoid last strategy
+    } else if (currentRound > 3 && difficulty.equals(Difficulty.HARD)) {
+
+    }
+
     // Ai chooses and guesses a colour
     Colour aiColourChoose = ai.aiColourChoose();
     Colour aiColourGuess = ai.aiColourGuess(coloursChosen);
