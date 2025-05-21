@@ -56,7 +56,13 @@ public class Game {
       }
     }
 
+    // Creates Ai and uses the random strategy to choose and guess a colour
+    Ai ai = new Ai(new RandomStrategy());
+    Colour aiColourChoose = ai.aiColourChoose();
+    Colour aiColourGuess = ai.aiColourGuess();
+
     MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, colourChoose, colourGuess);
+    MessageCli.PRINT_INFO_MOVE.printMessage(AI_NAME, aiColourChoose, aiColourGuess);
 
     if (currentRound % 3 == 0) {
       Colour powerColour = Colour.getRandomColourForPowerColour();
