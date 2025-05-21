@@ -15,6 +15,7 @@ public class Game {
   private Difficulty difficulty;
   private ArrayList<Colour> coloursChosen = new ArrayList<>();
   private AiStrategy currentStrategy = new RandomStrategy();
+  private boolean aiWinLastRound = false;
 
   public void newGame(Difficulty difficulty, int numRounds, String[] options) {
     this.numRounds = numRounds;
@@ -73,7 +74,14 @@ public class Game {
       ai.setStrategy(currentStrategy);
       // Ai should dynamically switch between least used and avoid last strategy
     } else if (currentRound > 3 && difficulty.equals(Difficulty.HARD)) {
-
+      if (!aiWinLastRound) {
+        if (currentStrategy instanceof AvoidLastStrategy) {
+          currentStrategy = new LeastUsedStrategy();
+        } else {
+          currentStrategy = new AvoidLastStrategy();
+        }
+        ai.setStrategy(currentStrategy);
+      }
     }
 
     // Ai chooses and guesses a colour
@@ -103,9 +111,12 @@ public class Game {
       }
     }
 
+    aiWinLastRound = false;
+
     // ai gets points if its guess matches the player's colour choice
     if (colourChoose.equals(aiColourGuess)) {
       aiPoints++;
+      aiWinLastRound = true;
     }
     if (aiColourChoose.equals(colourGuess)) {
       playerPoints++;
