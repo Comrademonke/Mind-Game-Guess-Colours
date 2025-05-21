@@ -26,6 +26,10 @@ public class Game {
     this.difficulty = difficulty;
     this.ai = AiFactory.createAi(difficulty);
     this.gameStarted = true;
+    this.playerGameTotalPoints = 0;
+    this.aiGameTotalPoints = 0;
+    this.currentRound = 0;
+    coloursChosen.clear();
 
     // Prints welcome message
     MessageCli.WELCOME_PLAYER.printMessage(namePlayer);
