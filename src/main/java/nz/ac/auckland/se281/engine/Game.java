@@ -30,6 +30,12 @@ public class Game {
   }
 
   public void play() {
+    // if game has not started or game has ended
+    if (numRounds == 0 || numRounds == currentRound) {
+      MessageCli.GAME_NOT_STARTED.printMessage();
+      return;
+    }
+
     // Prints the starting round
     currentRound++;
     MessageCli.START_ROUND.printMessage(currentRound, numRounds);
