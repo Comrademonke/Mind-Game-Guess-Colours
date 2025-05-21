@@ -57,6 +57,11 @@ public class Game {
     }
 
     MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, colourChoose, colourGuess);
+
+    if (currentRound % 3 == 0) {
+      Colour powerColour = Colour.getRandomColourForPowerColour();
+      MessageCli.PRINT_POWER_COLOUR.printMessage(powerColour);
+    }
   }
 
   public void showStats() {}
