@@ -64,10 +64,20 @@ public class Game {
     MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, colourChoose, colourGuess);
     MessageCli.PRINT_INFO_MOVE.printMessage(AI_NAME, aiColourChoose, aiColourGuess);
 
+    int aiPoints = 0;
+
+    // Gets random colour and sets it as the power colour every 3 rounds
     if (currentRound % 3 == 0) {
       Colour powerColour = Colour.getRandomColourForPowerColour();
       MessageCli.PRINT_POWER_COLOUR.printMessage(powerColour);
     }
+
+    // ai gets points if its guess matches the player's colour choice
+    if (colourChoose.equals(aiColourGuess)) {
+      aiPoints++;
+    }
+
+    MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, aiPoints);
   }
 
   public void showStats() {}
