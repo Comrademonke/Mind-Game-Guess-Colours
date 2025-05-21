@@ -61,7 +61,8 @@ public class Game {
       }
     }
 
-    if (currentRound > 2 && difficulty.equals(Difficulty.MEDIUM)) {
+    // Ai switches strategy from round 2 onwards if set to medium difficulty
+    if (currentRound > 1 && difficulty.equals(Difficulty.MEDIUM)) {
       currentStrategy = new AvoidLastStrategy();
       ai.setStrategy(currentStrategy);
     }
