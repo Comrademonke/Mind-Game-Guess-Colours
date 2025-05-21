@@ -40,6 +40,12 @@ public class Game {
 
       colourChoose = Colour.fromInput(coloursChosen[0]);
       colourGuess = Colour.fromInput(coloursChosen[1]);
+
+      // Checks for valid colour inputs
+      if (colourChoose == null || colourGuess == null) {
+        MessageCli.INVALID_HUMAN_INPUT.printMessage();
+        MessageCli.ASK_HUMAN_INPUT.printMessage();
+      }
     }
   }
 
