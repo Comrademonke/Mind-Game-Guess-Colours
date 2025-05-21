@@ -20,9 +20,10 @@ public class Game {
 
   public void play() {
     // Prints the starting round
-
     currentRound++;
     MessageCli.START_ROUND.printMessage(currentRound, numRounds);
+
+    MessageCli.ASK_HUMAN_INPUT.printMessage();
   }
 
   public void showStats() {}
