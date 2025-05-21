@@ -115,9 +115,11 @@ public class Game {
       // adds 2 bonus points if the power colour is guessed correctly
       if (powerColour.equals(aiColourGuess) && colourChoose.equals(aiColourGuess)) {
         aiPoints += 2;
+        aiGameTotalPoints += 2;
       }
       if (powerColour.equals(colourGuess) && aiColourChoose.equals(colourGuess)) {
         playerPoints += 2;
+        playerGameTotalPoints += 2;
       }
     }
 
@@ -126,20 +128,20 @@ public class Game {
     // ai gets points if its guess matches the player's colour choice
     if (colourChoose.equals(aiColourGuess)) {
       aiPoints++;
+      aiGameTotalPoints++;
       aiWinLastRound = true;
     }
     if (aiColourChoose.equals(colourGuess)) {
       playerPoints++;
+      playerGameTotalPoints++;
     }
-
-    playerGameTotalPoints = +playerPoints;
-    aiGameTotalPoints = +aiPoints;
 
     MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, playerPoints);
     MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, aiPoints);
   }
 
   public void showStats() {
+    // Show stats if game has started
     if (!gameStarted) {
       MessageCli.GAME_NOT_STARTED.printMessage();
     } else {
