@@ -16,12 +16,14 @@ public class Game {
   private ArrayList<Colour> coloursChosen = new ArrayList<>();
   private AiStrategy currentStrategy = new RandomStrategy();
   private boolean aiWinLastRound = false;
+  private boolean gameStarted = false;
 
   public void newGame(Difficulty difficulty, int numRounds, String[] options) {
     this.numRounds = numRounds;
     this.namePlayer = options[0];
     this.difficulty = difficulty;
     this.ai = AiFactory.createAi(difficulty);
+    this.gameStarted = true;
 
     // Prints welcome message
     MessageCli.WELCOME_PLAYER.printMessage(namePlayer);
@@ -126,5 +128,9 @@ public class Game {
     MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, aiPoints);
   }
 
-  public void showStats() {}
+  public void showStats() {
+    if (!gameStarted) {
+      MessageCli.GAME_NOT_STARTED.printMessage();
+    }
+  }
 }
