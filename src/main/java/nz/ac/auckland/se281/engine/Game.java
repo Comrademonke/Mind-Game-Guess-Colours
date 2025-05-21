@@ -138,6 +138,17 @@ public class Game {
 
     MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, playerPoints);
     MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, aiPoints);
+
+    // Prints game ending and the winner of the game
+    if (currentRound == numRounds) {
+      MessageCli.PRINT_PLAYER_POINTS.printMessage(namePlayer, playerGameTotalPoints);
+      MessageCli.PRINT_PLAYER_POINTS.printMessage(AI_NAME, aiGameTotalPoints);
+      MessageCli.PRINT_END_GAME.printMessage();
+      gameStarted = false;
+      if (playerGameTotalPoints == aiGameTotalPoints) {
+        MessageCli.PRINT_TIE_GAME.printMessage();
+      }
+    }
   }
 
   public void showStats() {
