@@ -9,14 +9,15 @@ public class Game {
   public static String AI_NAME = "HAL-9000";
   private int numRounds;
   private int currentRound = 0;
+  private String namePlayer;
 
   public Game() {}
 
   public void newGame(Difficulty difficulty, int numRounds, String[] options) {
     this.numRounds = numRounds;
+    this.namePlayer = options[0];
 
     // Prints welcome message
-    String namePlayer = options[0];
     MessageCli.WELCOME_PLAYER.printMessage(namePlayer);
   }
 
@@ -47,6 +48,8 @@ public class Game {
         MessageCli.ASK_HUMAN_INPUT.printMessage();
       }
     }
+
+    MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, colourChoose, colourGuess);
   }
 
   public void showStats() {}
