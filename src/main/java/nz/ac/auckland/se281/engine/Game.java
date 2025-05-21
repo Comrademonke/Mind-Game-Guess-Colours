@@ -39,6 +39,13 @@ public class Game {
       String[] coloursChosen;
       coloursChosen = playerInput.split(" ");
 
+      // Checks for 2 inputs
+      if (coloursChosen.length != 2) {
+        MessageCli.INVALID_HUMAN_INPUT.printMessage();
+        MessageCli.ASK_HUMAN_INPUT.printMessage();
+        continue;
+      }
+
       colourChoose = Colour.fromInput(coloursChosen[0]);
       colourGuess = Colour.fromInput(coloursChosen[1]);
 
