@@ -147,6 +147,10 @@ public class Game {
       gameStarted = false;
       if (playerGameTotalPoints == aiGameTotalPoints) {
         MessageCli.PRINT_TIE_GAME.printMessage();
+      } else if (playerGameTotalPoints > aiGameTotalPoints) {
+        MessageCli.PRINT_WINNER_GAME.printMessage(namePlayer);
+      } else {
+        MessageCli.PRINT_WINNER_GAME.printMessage(AI_NAME);
       }
     }
   }
