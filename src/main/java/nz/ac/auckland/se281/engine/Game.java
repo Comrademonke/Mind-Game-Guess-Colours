@@ -10,12 +10,14 @@ public class Game {
   private int numRounds;
   private int currentRound = 0;
   private String namePlayer;
-
-  public Game() {}
+  private Ai ai;
+  private Difficulty difficulty;
 
   public void newGame(Difficulty difficulty, int numRounds, String[] options) {
     this.numRounds = numRounds;
     this.namePlayer = options[0];
+    this.difficulty = difficulty;
+    this.ai = AiFactory.createAi(difficulty);
 
     // Prints welcome message
     MessageCli.WELCOME_PLAYER.printMessage(namePlayer);
@@ -56,8 +58,7 @@ public class Game {
       }
     }
 
-    // Creates Ai and uses the random strategy to choose and guess a colour
-    Ai ai = new Ai(new RandomStrategy());
+    // Ai chooses and guesses a colour
     Colour aiColourChoose = ai.aiColourChoose();
     Colour aiColourGuess = ai.aiColourGuess();
 
