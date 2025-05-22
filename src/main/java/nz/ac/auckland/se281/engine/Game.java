@@ -57,7 +57,7 @@ public class Game {
 
       // Split the input into two colours one for playing and the other for guessing
       String[] coloursChosen;
-      coloursChosen = playerInput.split(" ");
+      coloursChosen = playerInput.trim().replaceAll("\\s{2,}", " ").split(" ");
 
       // Checks for 2 inputs
       if (coloursChosen.length != 2) {
