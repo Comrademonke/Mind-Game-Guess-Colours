@@ -11,7 +11,7 @@ public class Game {
   private int numRounds;
   private int currentRound = 0;
   private String namePlayer;
-  private Ai ai;
+  private AiBot ai;
   private Difficulty difficulty;
   private ArrayList<Colour> coloursChosen = new ArrayList<>();
   private AiStrategy currentStrategy = new RandomStrategy();
